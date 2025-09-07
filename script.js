@@ -1,31 +1,33 @@
-
-// array of terms to be displayed on the page
-const terms = ["SEO", "Abstraction", "IDE", "OOP", "Runtime"];
-
-const populateTermList = (listNode, terms) => {
-    // iterate over term array
-    terms.forEach(term => {
-        // create new DOM node
-        const newLiNode = document.createElement("li");
-
-        // modify HTML in new DOM node to include iterated term value
-        newLiNode.innerHTML = `<a href="#">${term}</a>`;
-
-        // append new LI node as child element of list argument node
-        listNode.appendChild(newLiNode);
-    });
-}
-
-
-/** 
-// add event listener to the "document" node
-// callback function invokes when event "fires" on element that listener was
-appended to, in this case, when the DOM has loaded fully
-*/ 
-document.addEventListener("DOMContentLoaded", () => {
-    // store the DOM node referencing an element with class "top-terms__list"
-    const termListNode = document.querySelector(".top-terms__list");
-
-    // invoke function passing in DOM node and terms array
-    populateTermList(termListNode, terms);
-});
+window.addEventListener("DOMContentLoaded", () => {
+    const directory = document.getElementById("employee-directory");
+  
+    // Loop through employees object
+    for (const [department, names] of Object.entries(employees)) {
+      // Create department container
+      const section = document.createElement("div");
+      section.classList.add("department");
+  
+      // Add department heading
+      const heading = document.createElement("h4");
+      heading.textContent = department;
+      section.appendChild(heading);
+  
+      // Add employee list
+      const list = document.createElement("ul");
+      names.forEach(name => {
+        const li = document.createElement("li");
+        li.textContent = name;
+        list.appendChild(li);
+      });
+      section.appendChild(list);
+  
+      // Append to main directory
+      directory.appendChild(section);
+    }
+  
+    // Footer year
+    const year = new Date().getFullYear();
+    document.getElementById("copyright").textContent =
+      `© Pixell River Financial ${year}`;
+  });
+  
